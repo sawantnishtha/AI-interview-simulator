@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel narrow">
+    <p class="eyebrow">Interview Setup</p>
+    <h1>Start Interview Simulator</h1>
+    <p class="muted">Each interview contains 12 MCQ questions and 2 machine coding or DSA logic questions.</p>
+
+    <form method="post" class="form-card">
+        <label for="candidate_name">Candidate Name</label>
+        <input id="candidate_name" name="candidate_name" type="text" placeholder="Enter candidate name" required>
+
+        <label for="category">Select Interview Category</label>
+        <select id="category" name="category" required>
+            {% for category in categories %}
+                <option value="{{ category }}">{{ category }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Start Interview</button>
+    </form>
+</section>
+{% endblock %}

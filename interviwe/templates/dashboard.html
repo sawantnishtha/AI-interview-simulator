@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Student Practice Dashboard</p>
+        <h1>AI Interview Simulator</h1>
+        <p>A Smart Python-Based Interview Practice System</p>
+    </div>
+    <a class="primary-action" href="{{ url_for('start_interview') }}">Start Practice</a>
+</section>
+
+<section class="dashboard-grid">
+    <a class="feature-card" href="{{ url_for('start_interview') }}">
+        <span class="card-icon">01</span>
+        <h2>Start Interview Simulator</h2>
+        <p>Practice 14 MCQ questions from Java, Python, Web, SDE, ML, AI, and Aptitude.</p>
+    </a>
+
+    <a class="feature-card" href="{{ url_for('resume_analyzer') }}">
+        <span class="card-icon">02</span>
+        <h2>Resume PDF Analyzer</h2>
+        <p>Paste resume text or PDF content and find skill keywords with role suggestions.</p>
+    </a>
+
+    <a class="feature-card" href="{{ url_for('reports') }}">
+        <span class="card-icon">03</span>
+        <h2>View Previous Reports</h2>
+        <p>Open saved interview reports and review candidate performance.</p>
+    </a>
+
+    <a class="feature-card" href="{{ url_for('logout') }}">
+        <span class="card-icon">04</span>
+        <h2>Exit / Logout</h2>
+        <p>Clear the current session and return to a simple closing screen.</p>
+    </a>
+</section>
+{% endblock %}

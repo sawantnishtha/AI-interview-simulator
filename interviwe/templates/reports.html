@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+    <p class="eyebrow">Saved Files</p>
+    <h1>Previous Reports</h1>
+
+    {% if reports %}
+        <div class="report-list">
+            {% for report in reports %}
+                <a href="{{ url_for('view_report', file_name=report) }}">
+                    <span>{{ report }}</span>
+                    <strong>Open</strong>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">No previous reports found.</div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+    <div class="question-header">
+        <div>
+            <p class="eyebrow">{{ category }}</p>
+            <h1>Question {{ question_number }} of {{ total_questions }}</h1>
+        </div>
+        <span class="score-pill">{{ progress }}%</span>
+    </div>
+
+    <div class="progress">
+        <span style="width: {{ progress }}%;"></span>
+    </div>
+
+    <form method="post" class="question-card">
+        <h2>{{ question.question }}</h2>
+
+        <div class="options-grid">
+            {% for option, text in question.options.items() %}
+                <label class="option-card">
+                    <input type="radio" name="answer" value="{{ option }}" required>
+                    <span class="option-letter">{{ option }}</span>
+                    <span>{{ text }}</span>
+                </label>
+            {% endfor %}
+        </div>
+
+        <button type="submit">Submit Answer</button>
+    </form>
+</section>
+{% endblock %}

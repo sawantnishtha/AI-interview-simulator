@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Simulator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('dashboard') }}">
+            <span class="brand-icon">AI</span>
+            <span>
+                <strong>AI Interview Simulator</strong>
+                <small>A Smart Python-Based Interview Practice System</small>
+            </span>
+        </a>
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('start_interview') }}">Interview</a>
+            <a href="{{ url_for('resume_analyzer') }}">Resume Analyzer</a>
+            <a href="{{ url_for('reports') }}">Reports</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

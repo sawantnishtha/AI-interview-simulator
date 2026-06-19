@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+    <p class="eyebrow">Report Details</p>
+    <h1>{{ file_name }}</h1>
+    <pre class="report-box">{{ report_content }}</pre>
+    <a class="button-link" href="{{ url_for('reports') }}">Back to Reports</a>
+</section>
+{% endblock %}
